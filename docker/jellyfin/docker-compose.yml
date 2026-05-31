@@ -1,0 +1,21 @@
+# Jellyfin - 开源媒体系统
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: mocker-jellyfin
+    labels:
+      mocker.managed: "true"
+      mocker.server-type: "jellyfin"
+    ports:
+      - "8097:8096"
+    environment:
+      JELLYFIN_PublishedServerUrl: http://localhost:8097
+    volumes:
+      - ../../data/music:/media/music:ro
+      - jellyfin-config:/config
+      - jellyfin-cache:/cache
+    restart: unless-stopped
+
+volumes:
+  jellyfin-config:
+  jellyfin-cache:

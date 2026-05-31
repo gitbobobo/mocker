@@ -1,0 +1,21 @@
+# Navidrome - 轻量级音乐流媒体服务器
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: mocker-navidrome
+    labels:
+      mocker.managed: "true"
+      mocker.server-type: "navidrome"
+    ports:
+      - "4533:4533"
+    environment:
+      ND_SCANSCHEDULE: 1h
+      ND_LOGLEVEL: info
+      ND_SESSIONTIMEOUT: 24h
+    volumes:
+      - ../../data/music:/music:ro
+      - navidrome-data:/data
+    restart: unless-stopped
+
+volumes:
+  navidrome-data:

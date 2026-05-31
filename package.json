@@ -1,0 +1,22 @@
+{
+  "name": "mocker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "音乐服务器测试数据生成与测试服务管理工具",
+  "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "dev:server": "pnpm --filter @mocker/server run dev",
+    "dev:web": "pnpm --filter @mocker/web run dev",
+    "build": "pnpm --filter @mocker/web run build && pnpm --filter @mocker/server run build",
+    "start": "pnpm --filter @mocker/server run start",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.26.1",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

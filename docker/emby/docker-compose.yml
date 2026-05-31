@@ -1,0 +1,17 @@
+# Emby - 媒体服务器
+services:
+  emby:
+    image: emby/embyserver:latest
+    container_name: mocker-emby
+    labels:
+      mocker.managed: "true"
+      mocker.server-type: "emby"
+    ports:
+      - "8096:8096"
+    volumes:
+      - ../../data/music:/media/music:ro
+      - emby-config:/config
+    restart: unless-stopped
+
+volumes:
+  emby-config:
